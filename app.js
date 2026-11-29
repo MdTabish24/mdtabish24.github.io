@@ -47,6 +47,7 @@ const showTip=(e,t)=>{tip.textContent=t;tip.classList.add('s');const r=tip.getBo
 const hideTip=()=>tip.classList.remove('s');
 const tipOn=(n,t)=>{n.addEventListener('pointermove',e=>showTip(e,t));n.addEventListener('pointerleave',hideTip);n.addEventListener('focus',()=>{const r=n.getBoundingClientRect();showTip({clientX:r.left+r.width/2,clientY:r.top},t)});n.addEventListener('blur',hideTip)};
 const seen=(n,f,t=.3)=>{const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){f();o.disconnect()}}),{threshold:t});o.observe(n)};
+const near=(n,f)=>{const o=new IntersectionObserver(a=>{if(a.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:'500px'});o.observe(n)};
 const visible=n=>{n._v=false;new IntersectionObserver(a=>n._v=a[a.length-1].isIntersecting).observe(n)};
 
 /* ---------- hero ---------- */
@@ -116,8 +117,8 @@ const links=p=>{const l=el('div','links');if(p.full)l.append(ext(p.full,'video')
    run(-30,8,X(0),y,8,t/900+4);run(X(3),y,w+30,8,8,t/900+5);
    hs.forEach((s,i)=>{if(!s.drag&&!calm){s.w+=-s.a*.016;s.w*=.972;s.a+=s.w}s.n.style.transform=`rotate(${s.a.toFixed(3)}deg)`;const r=s.a*Math.PI/180;for(let k=0;k<3;k++){const d=13+k*13;link(X(i)-Math.sin(r)*d,y+Math.cos(r)*d,Math.PI/2+r,k,.92)}ring(X(i),y)})}
   if(!calm)requestAnimationFrame(frame)};requestAnimationFrame(frame);
- const all=$('#all'),mb=$('#more');for(const [f,n,t,v,r,l] of ALL){const a=el('article','tile'),im=el('img');Object.assign(im,{src:`assets/proj/${f}.webp`,alt:n+' screenshot',loading:'lazy',width:520,height:289});const d=el('div');d.append(el('h3',null,n),el('p',null,t),links({full:v,repo:r,live:l,liveLabel:l&&l.endsWith('.apk')?'APK':'live'}));a.append(im,d);all.append(a)}
- mb.onclick=()=>{const o=all.hidden;all.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Show less':'View all 17 builds'};
+ const all=$('#all'),mb=$('#more');const fillAll=()=>{if(!all.children.length)for(const [f,n,t,v,r,l] of ALL){const a=el('article','tile'),im=el('img');Object.assign(im,{src:`assets/proj/${f}.webp`,alt:n+' screenshot',loading:'lazy',width:520,height:289});const d=el('div');d.append(el('h3',null,n),el('p',null,t),links({full:v,repo:r,live:l,liveLabel:l&&l.endsWith('.apk')?'APK':'live'}));a.append(im,d);all.append(a)}};
+ mb.onclick=()=>{fillAll();const o=all.hidden;all.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Show less':'View all 17 builds'};
 })();
 
 /* ---------- orbit ---------- */
@@ -146,7 +147,7 @@ function build(d){
  let best=0,run=0;for(const x of d.days){run=x[1]?run+1:0;best=Math.max(best,run)}
  const L90=full.slice(-90),act=L90.filter(x=>x[1]).length,cons=Math.round(act/L90.length*100);
  for(const [i,b,s,t] of [['github',fmt(d.contributions),'Contributions','Last 12 months, as shown on GitHub'],['flame',best+' Days','Best Streak','Longest run in the last 12 months'],['trophy',d.achievements.length,'Trophies',d.achievements.join('\n')],['starf',ALL.length+'+','Projects','Full list under Featured Projects']]){const l=el('li'),q=el('div');q.append(el('b',null,b),el('span',null,s));l.append(ic(i),q);tipOn(l,t);$('#pills').append(l)}
- flips(d);spy(cur,best,cons,act,L90.length);cups(d.achievements);market(full);heat(d);week(full);
+ near($('#stats'),()=>{flips(d);spy(cur,best,cons,act,L90.length);cups(d.achievements)});near($('#market'),()=>market(full));near($('#graph'),()=>{heat(d);week(full)});
  $('#stamp').textContent='data: '+new Date(d.built).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST';
 }
 function flips(d){
