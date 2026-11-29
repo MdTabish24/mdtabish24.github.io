@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammad Tabish Ansari · Full-Stack Developer & AI Builder</title>
+<meta name="description" content="Mohammad Tabish Ansari builds full-stack products, offline AI Android apps and automation. Java, Python, Kotlin, React and Node. Anything that can be imagined, can be programmed.">
+<link rel="canonical" href="https://mdtabish24.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mohammad Tabish Ansari">
+<meta property="og:description" content="Anything that can be imagined, can be programmed.">
+<meta property="og:url" content="https://mdtabish24.github.io/">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070a'/%3E%3Cpath d='M7 10l6 6-6 6M16 22h9' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohammad Tabish Ansari","alternateName":"MdTabish24","jobTitle":"Full-Stack Developer","url":"https://mdtabish24.github.io/","address":{"@type":"PostalAddress","addressLocality":"Bhiwandi","addressRegion":"Maharashtra","addressCountry":"IN"},"alumniOf":"B.K. Birla College, Kalyan","knowsAbout":["Java","Spring Boot","Python","Kotlin","Android","React","Node.js","On-device AI"],"sameAs":["https://github.com/MdTabish24","https://www.linkedin.com/in/tabish-ansari-81430b375","https://x.com/Ansari_MdTabish","https://www.instagram.com/md.tabish_ansari"]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprite"></defs></svg>
+<div class="bg" aria-hidden="true"><i></i></div>
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="frame">
+<header class="bar">
+  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  <a class="handle" href="https://github.com/MdTabish24" target="_blank" rel="noopener"><svg><use href="#github"/></svg>@MdTabish24</a>
+  <button class="prompt-btn" id="openTerm" title="Open the terminal" aria-label="Open the terminal">&gt;_</button>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="stage" id="stage">
+    <div class="beam" aria-hidden="true"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="me">
+      <img class="dim" src="assets/me-dim.webp" alt="Portrait of Mohammad Tabish Ansari in a black suit, lit softly from above" width="900" height="1084">
+      <img class="lit" src="assets/me-lit.webp" alt="" aria-hidden="true" width="900" height="1084">
+    </div>
+    <button class="cord" id="cord" aria-pressed="false" aria-label="Pull the cord to turn the light up"><span></span></button>
+    <span class="cross" style="left:9%;top:16%"></span><span class="cross" style="right:8%;top:38%"></span><span class="cross" style="left:14%;top:62%"></span>
+  </div>
+  <div class="who">
+    <h1>Mohammad<br>Tabish <span class="mono-name">Ansari<b class="caret">_</b></span></h1>
+    <p class="role">&lt; Full-Stack Developer | AI Builder |<br>&nbsp;&nbsp;Cybersecurity Learner /&gt;</p>
+    <p class="caption">Anything that can be imagined, can be programmed.</p>
+    <div class="term" id="term">
+      <div class="out" id="out" aria-live="polite"></div>
+      <form id="cmd"><label for="cmdin">&gt;</label><input id="cmdin" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type help"></form>
+    </div>
+  </div>
+</section>
+
+<ul class="pills" id="pills"></ul>
+
+<section id="skills"><div class="head"><svg><use href="#code"/></svg><h2>Skill Proficiency</h2><span class="note">// self-rated, hover for the stack</span></div>
+  <div class="skills" id="skillList"></div>
+</section>
+
+<section id="projects"><div class="head"><svg><use href="#layers"/></svg><h2>Featured Projects</h2><span class="note">// core builds across different stacks</span></div>
+  <div class="chainscroll" tabindex="0" aria-label="Featured projects, scrollable"><div class="chainwrap" id="chainwrap"><canvas id="chain" aria-hidden="true"></canvas><div class="hangers" id="hangers"></div></div></div>
+  <button class="more" id="more" aria-expanded="false" aria-controls="all">View all 17 builds</button>
+  <div class="all" id="all" hidden></div>
+</section>
+
+<section id="stats" class="statsec"><div class="statpanel">
+  <div class="shead"><svg><use href="#github"/></svg><i></i><h2>GitHub Stats &amp; Activity</h2><span class="note">// development consistency &amp; impact</span></div>
+  <div class="flips" id="flips"></div>
+  <div class="spy" id="spy"></div>
+  <div class="trophies"><h3><svg><use href="#trophy"/></svg>GitHub Trophies</h3><div class="cups" id="cups"></div></div>
+</div></section>
+
+<section id="market"><div class="head"><svg><use href="#bars"/></svg><h2>Commit Market</h2><span class="sub">Predict next day's commit activity</span>
+  <div class="seg" role="group" aria-label="Range" id="range"><button data-r="7">7D</button><button data-r="30" aria-pressed="true">30D</button><button data-r="90">90D</button><button data-r="365">1Y</button></div></div>
+  <div class="market">
+    <div class="plot" id="plot"></div>
+    <div class="trade">
+      <button id="buy" class="tbtn">BUY <b>↑</b></button>
+      <button id="sell" class="tbtn">SELL <b>↓</b></button>
+      <p id="pos" aria-live="polite"></p>
+      <p class="ai"><svg><use href="#aim"/></svg><span>Model forecast<br><b id="fc"></b></span></p>
+    </div>
+  </div>
+  <p class="foot" id="mfoot"></p>
+  <details class="tbl"><summary>Show the numbers</summary><div id="mtable"></div></details>
+</section>
+
+<div class="two">
+<section id="graph"><div class="head"><svg><use href="#cal"/></svg><h2>Contribution Graph</h2><span class="note">// last 12 months</span></div>
+  <div class="heatwrap"><div id="heat"></div></div>
+  <div class="weekly"><h3>Average by weekday</h3><div id="wd"></div></div>
+</section>
+<section id="contact"><div class="head"><svg><use href="#send"/></svg><h2>Get In Touch</h2><span class="note">// let's build together</span></div>
+  <div class="orbit" id="orbit"></div>
+</section>
+</div>
+</main>
+<footer><span>&gt; “Code · Automate · Secure · Build”</span><span class="stamp" id="stamp"></span><span class="slashes" aria-hidden="true">////////</span></footer>
+</div>
+<div class="tip" id="tip" role="status"></div>
+<dialog id="box"><button class="x" aria-label="Close">×</button><div id="boxin"></div></dialog>
+<script src="app.js"></script>
+</body></html>
