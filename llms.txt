@@ -1,0 +1,7 @@
+# Tabish Ansari (MdTabish24)
+> Full-stack and Android developer from Bhiwandi, India. Offline AI and on-device LLMs, Java Spring Boot, Python, React and Node.
+
+- [About](https://mdtabish24.github.io/about/)
+- [Projects](https://mdtabish24.github.io/projects/)
+- [Offline AI on Android](https://mdtabish24.github.io/offline-ai/)
+- [GitHub](https://github.com/MdTabish24)

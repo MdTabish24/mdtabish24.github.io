@@ -7,7 +7,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 S = "https://mdtabish24.github.io/"
 G = "https://github.com/MdTabish24/"
-PERSON = {"@type": "Person", "@id": S + "#tabish", "name": "Tabish Ansari", "alternateName": ["Mohammad Tabish Ansari", "Tabish", "MdTabish24"], "url": S, "image": S + "assets/og.png",
+PERSON = {"@type": "Person", "@id": S + "#tabish", "name": "Tabish Ansari", "alternateName": ["Mohammad Tabish Ansari", "Tabish", "MdTabish24"], "url": S, "image": S + "assets/tabish-ansari.jpg",
           "jobTitle": "Full-Stack Developer and AI Builder", "sameAs": ["https://github.com/MdTabish24", "https://www.linkedin.com/in/tabish-ansari-81430b375", "https://x.com/Ansari_MdTabish", "https://www.instagram.com/md.tabish_ansari"]}
 a = lambda h, t: f'<a href="{h}">{t}</a>'
 ul = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
@@ -30,42 +30,54 @@ page("about/", "Tabish Ansari on GitHub (MdTabish24): developer, offline AI and 
      "Tabish Ansari is a developer from Bhiwandi, Maharashtra. GitHub username MdTabish24. Builds offline AI Android apps with on-device LLMs, Java Spring Boot services and React, Node and PostgreSQL products.",
      f"""<h1>Tabish Ansari, MdTabish24 on GitHub</h1>
 <p>I am Mohammad Tabish Ansari, a developer from Bhiwandi, Maharashtra, India. My GitHub username is {a("https://github.com/MdTabish24", "MdTabish24")}. I build offline AI apps that run language models on the phone, backend services in Java and Python, and full-stack web products.</p>
+<img class="shot" style="width:min(100%,300px)" src="/assets/tabish-ansari.jpg" alt="Tabish Ansari, developer, MdTabish24 on GitHub" width="900" height="1084">
 <h2>What I work on</h2>
-{ul(["<b>Offline AI and on-device LLMs:</b> " + a("/projects/youlearn/", "YouLearn") + ", an Android study app that runs llama.cpp models with no internet, and " + a("/projects/nova/", "Nova") + ", an offline assistant.", "<b>Java and Spring Boot:</b> a " + a("/projects/course-checkout/", "checkout service") + " with PostgreSQL, Excel export, UPI QR and PDF receipts.", "<b>React, Node, TypeScript, PostgreSQL:</b> " + a("/projects/chat-orbitor/", "Chat Orbitor") + ", one inbox for seven messaging platforms.", "<b>Python automation:</b> an " + a("/projects/ai-whatsapp-automation/", "AI WhatsApp lead assistant") + ".", "<b>AI security:</b> " + a("/projects/hide-normalize-prove/", "Hide, Normalize, Prove") + ", side-channel defences for adversarial AI testing."])}
+{ul(["<b>Offline AI and on-device LLMs:</b> " + a("/projects/youlearn/", "YouLearn") + ", an Android study app that works with no internet, and " + a("/projects/nova/", "Nova") + ", an offline assistant.", "<b>Java and Spring Boot:</b> a " + a("/projects/course-checkout/", "checkout service") + " with PostgreSQL, Excel export, UPI QR and PDF receipts.", "<b>React, Node, TypeScript, PostgreSQL:</b> " + a("/projects/chat-orbitor/", "Chat Orbitor") + ", one inbox for seven messaging platforms.", "<b>Python automation:</b> an " + a("/projects/ai-whatsapp-automation/", "AI WhatsApp lead assistant") + ".", "<b>AI security:</b> " + a("/projects/hide-normalize-prove/", "Hide, Normalize, Prove") + ", side-channel defences for adversarial AI testing."])}
 <h2>Experience and education</h2>
 {ul(["Full Stack Developer and Automation Engineer, Manav Seva Sanstha, August 2024 to June 2026", "Web Development Intern, CODTECH IT Solutions, July to August 2024", "B.Sc. Information Technology, B.K. Birla College, Kalyan, 2023 to 2026, GPA 9.70"])}
+<h2>Questions</h2><h3>Who is Tabish Ansari?</h3><p>A full-stack and Android developer from Bhiwandi, India, who works on offline AI and on-device LLMs.</p><h3>What is the GitHub username of Tabish Ansari?</h3><p>MdTabish24. The profile is at https://github.com/MdTabish24.</p>
 <h2>Find me</h2>
 <p>{a("https://github.com/MdTabish24", "GitHub: MdTabish24")} · {a("https://www.linkedin.com/in/tabish-ansari-81430b375", "LinkedIn")} · {a("https://x.com/Ansari_MdTabish", "X")} · {a("https://www.instagram.com/md.tabish_ansari", "Instagram")}</p>""",
      {"@type": "ProfilePage", "mainEntity": {"@id": S + "#tabish"}})
 
 FAQ = [("What is an on-device LLM?", "A language model whose weights are stored on the phone and whose computation happens on the phone's own processor. Prompts and answers do not travel to a server."),
-       ("Does offline AI work with no internet at all?", "Yes, once the model file has been downloaded. In YouLearn the first download needs a connection. Chat, document questions, transcription and speech then run locally."),
-       ("How much RAM does an offline LLM need on Android?", "YouLearn suggests SmolLM2 360M for 2 to 3 GB of RAM, 1B to 1.5B models such as Qwen 2.5 1.5B, Gemma 3 1B and Llama 3.2 1B for 4 to 6 GB, and 3B to 4B models such as Phi-4 Mini and Gemma 3 4B for 8 GB or more."),
-       ("Which libraries run these models on Android?", "YouLearn uses llama.cpp through JNI for language models, sherpa-onnx for speech and stable-diffusion.cpp for images.")]
-page("offline-ai/", "Offline AI on Android: how YouLearn runs on-device LLMs",
-     "How an offline AI app runs on-device LLMs on Android with Kotlin, llama.cpp, sherpa-onnx and hybrid document search. Model sizes, RAM needs and source code by Tabish Ansari.",
-     f"""<h1>Offline AI on Android: how YouLearn runs on-device LLMs</h1>
-<p>{a("/projects/youlearn/", "YouLearn")} is my study app for Android. It chats, answers questions about documents, transcribes audio and speaks, all on the phone. These are the parts that make that work. {BY}</p>
-<h2>The engine: llama.cpp behind a Kotlin API</h2>
-<p>Models are GGUF files stored on the device. A small C++ layer (<code>llm_jni.cpp</code>) exposes llama.cpp to Kotlin, and <code>LlamaEngine</code> loads a model, streams tokens and unloads it when the user switches. It tries a Vulkan build first and falls back to the CPU. The context window is 2,048 or 4,096 tokens depending on how much memory the model needs, because Android kills apps that take too much.</p>
-<h2>Choosing a model for the phone</h2>
-<div class="scroll"><table><tr><th>Model</th><th>Size</th><th>Good for</th></tr><tr><td>SmolLM2 360M</td><td>400 MB</td><td>2 to 3 GB RAM</td></tr><tr><td>Llama 3.2 1B</td><td>750 MB</td><td>4 GB RAM</td></tr><tr><td>Gemma 3 1B</td><td>770 MB</td><td>4 GB RAM, multilingual</td></tr><tr><td>Qwen 2.5 1.5B</td><td>1.0 GB</td><td>the default, 4 to 6 GB RAM</td></tr><tr><td>Qwen 2.5 3B</td><td>2.0 GB</td><td>6 GB RAM and up</td></tr><tr><td>Phi-4 Mini 3.8B</td><td>2.4 GB</td><td>8 GB RAM, maths</td></tr><tr><td>Gemma 3 4B</td><td>2.4 GB</td><td>8 GB RAM, best multilingual quality</td></tr></table></div>
-<h2>Answering from documents without a server</h2>
-<p>A small model cannot read a whole PDF at once, so the app searches first. Text from PDF, DOCX, PPTX, TXT and images (through OCR) goes into a SQLite index on the phone. Retrieval is hybrid: BM25 keyword ranking together with local embeddings. Only the best passages reach the model, and a grounding validator compares the answer with those passages.</p>
-<h2>Speech and images</h2>
-<p>sherpa-onnx handles speech on the device, and the app has an offline image generator on stable-diffusion.cpp. Long-pressing an answer turns it into key points or a diagram that can be exported to PDF.</p>
+       ("Does offline AI work with no internet at all?", "Yes, once the model file has been downloaded. After that the app can work in airplane mode."),
+       ("How much RAM does an offline LLM need on Android?", "As a rule of thumb, a 4-bit model needs about as much free memory as its file size plus a few hundred megabytes for the context. Models of 1B to 1.5B suit phones with 4 to 6 GB of RAM, and 3B to 4B models want 8 GB."),
+       ("Is an offline LLM as good as ChatGPT?", "No. A small local model knows less and reasons less well. It wins on privacy, cost and working without a network, and it does well when the answer is in text you give it.")]
+page("offline-ai/", "Offline AI on Android: a practical guide to on-device LLMs",
+     "A practical guide to offline AI on Android: which on-device LLMs fit a phone, how much RAM they need, and how to answer from documents without a server. By Tabish Ansari.",
+     f"""<h1>Offline AI on Android: a practical guide to on-device LLMs</h1>
+<p>I built {a("/projects/youlearn/", "YouLearn")}, a study app whose AI runs on the phone, and contributed to {a("/projects/nova/", "Nova")}. This is the advice I would give someone starting out. {a("/about/", "Tabish Ansari")}, {a("https://github.com/MdTabish24", "MdTabish24 on GitHub")}.</p>
+<h2>Why run an LLM on the phone</h2>
+{ul(["<b>Privacy:</b> the question never leaves the device.", "<b>Cost:</b> no API bill for each message.", "<b>Reach:</b> it works on a train, in a village, or in airplane mode."])}
+<h2>Which model fits which phone</h2>
+<div class="scroll"><table><tr><th>Model</th><th>4-bit size, roughly</th><th>Phone</th></tr><tr><td>SmolLM2 360M</td><td>400 MB</td><td>2 to 3 GB RAM</td></tr><tr><td>Llama 3.2 1B</td><td>750 MB</td><td>4 GB RAM</td></tr><tr><td>Gemma 3 1B</td><td>770 MB</td><td>4 GB RAM, multilingual</td></tr><tr><td>Qwen 2.5 1.5B</td><td>1.0 GB</td><td>4 to 6 GB RAM</td></tr><tr><td>Qwen 2.5 3B</td><td>2.0 GB</td><td>6 to 8 GB RAM</td></tr><tr><td>Phi-4 Mini 3.8B</td><td>2.4 GB</td><td>8 GB RAM</td></tr><tr><td>Gemma 3 4B</td><td>2.4 GB</td><td>8 GB RAM</td></tr></table></div>
+<h2>What runs the model</h2>
+<p>llama.cpp is the usual choice for GGUF models on Android and is called from Kotlin through JNI. sherpa-onnx covers offline speech recognition and text-to-speech. Google's ML Kit covers OCR.</p>
+<h2>What goes wrong first</h2>
+{ul(["<b>Memory:</b> Android kills an app that takes too much. Keep the context small and unload the model when it is not needed.", "<b>Heat:</b> long answers slow the phone down. Stream tokens and let the user stop.", "<b>Long documents:</b> a small model cannot read a whole PDF. Search the text first and pass on only the best passages.", "<b>Confident mistakes:</b> show where an answer came from, so the reader can check it."])}
 <h2>Questions people ask about offline LLMs</h2>
 {"".join(f"<h3>{q}</h3><p>{t}</p>" for q, t in FAQ)}
-<p>Source code: {a(G + "kotlin-starter-example", "github.com/MdTabish24/kotlin-starter-example")} · Related: {a("/projects/nova/", "Nova, an offline AI assistant")}</p>""",
-     {"@type": "TechArticle", "headline": "Offline AI on Android: how YouLearn runs on-device LLMs", "author": {"@id": S + "#tabish"}, "datePublished": "2026-11-30", "about": ["on-device LLM", "offline AI", "Android", "llama.cpp"]}, "youlearn")
+<p>Hinglish mein padho: {a("/offline-ai-kya-hai/", "Offline AI kya hai")}</p>""",
+     {"@type": "TechArticle", "headline": "Offline AI on Android: a practical guide to on-device LLMs", "author": {"@id": S + "#tabish"}, "datePublished": "2026-11-30", "image": S + "assets/proj/youlearn.webp"}, "youlearn")
+page("offline-ai-kya-hai/", "Offline AI kya hai? Bina internet phone par AI kaise chalta hai",
+     "Offline AI aur on-device LLM kya hota hai, kaunsa model kis phone par chalega, kitni RAM chahiye aur kya kami hai. Tabish Ansari ki Hinglish guide.",
+     f"""<h1>Offline AI kya hai? Bina internet phone par AI kaise chalta hai</h1>
+<p>Offline AI ka matlab hai ki AI model tumhare phone ke andar hi chalta hai. Sawaal kisi server par nahi jaata, isliye internet ki zaroorat nahi padti. Main {a("/about/", "Tabish Ansari")} hoon, maine {a("/projects/youlearn/", "YouLearn")} naam ka offline AI study app banaya hai.</p>
+<h2>On-device LLM kya hota hai</h2><p>LLM yaani language model, jo text samajhta aur likhta hai. Jab uski file phone mein save ho aur hisaab phone ka processor kare, to use on-device LLM kehte hain.</p>
+<h2>Kitni RAM chahiye</h2>{ul(["2 se 3 GB RAM: bahut chhote model, jaise SmolLM2 360M", "4 se 6 GB RAM: 1B se 1.5B wale model, jaise Llama 3.2 1B, Gemma 3 1B, Qwen 2.5 1.5B", "8 GB RAM: 3B se 4B wale model, jaise Phi-4 Mini aur Gemma 3 4B"])}
+<h2>Fayde</h2>{ul(["Privacy: tumhari baat phone se bahar nahi jaati", "Har message ka koi kharcha nahi", "Airplane mode mein bhi chalta hai"])}
+<h2>Kami</h2>{ul(["ChatGPT jaise bade model se kam jaanta hai", "Pehli baar model download karna padta hai, 400 MB se 2.4 GB tak", "Lambe jawab mein phone garam ho sakta hai"])}
+<p>English guide: {a("/offline-ai/", "Offline AI on Android")}</p>""",
+     {"@type": "Article", "headline": "Offline AI kya hai? Bina internet phone par AI kaise chalta hai", "author": {"@id": S + "#tabish"}, "datePublished": "2026-11-30", "inLanguage": "hi-Latn"})
 
 page("projects/youlearn/", "YouLearn: offline AI study app for Android with on-device LLMs",
-     "YouLearn is an offline AI study app for Android by Tabish Ansari. On-device LLMs, document Q&A, OCR, transcription and voice in Kotlin with llama.cpp.",
-     f"""<h1>YouLearn: an offline AI study app for Android</h1><p>YouLearn is a study companion that runs on-device LLMs, so notes, questions and recordings stay on the phone. {BY}</p>
-{ul(["Chat with 9+ local models: Qwen 2.5, Gemma 3, Llama 3.2, Phi-4 Mini, SmolLM2 and TinyLlama", "Questions about PDF, DOCX, PPTX, TXT and images, with OCR", "Offline transcription of audio notes, with summaries and key points", "Voice input and text-to-speech with several accents", "Exam Predictor: counts which topics come up most in past papers, with no AI needed", "Key points, Mermaid diagrams and PDF export"])}
-<h2>Stack</h2><p>Kotlin, Jetpack Compose, llama.cpp through JNI, sherpa-onnx, stable-diffusion.cpp, SQLite with hybrid BM25 and embedding search. Android 8.0 and up.</p>
-<p>{a(G + "kotlin-starter-example", "Source code")} · {a(G + "kotlin-starter-example/releases", "Download the APK")} · {a("https://youtu.be/ba7FUcpySbg", "Video")} · {a("/offline-ai/", "How it works")}</p>""",
-     software("YouLearn", "Offline AI study app with on-device LLMs", "Android 8.0+", "EducationalApplication", G + "kotlin-starter-example", G + "kotlin-starter-example/releases/download/v1.0.0/app-release.apk"), "youlearn")
+     "YouLearn is an offline AI study app for Android. On-device LLMs, document Q&A, OCR, transcription and voice with no internet. By Tabish Ansari, with Sumit Dubey.",
+     f"""<h1>YouLearn: an offline AI study app for Android</h1><p>YouLearn is a study companion that runs on-device LLMs, so notes, questions and recordings stay on the phone. Led by {a("/about/", "Tabish Ansari")} ({a("https://github.com/MdTabish24", "@MdTabish24 on GitHub")}), developed with {a("https://github.com/Sumit0ubey", "Sumit Dubey")}.</p>
+{ul(["Chat with local models, with no internet after the first download", "Questions about PDF, DOCX, PPTX, TXT and images, with OCR", "Offline transcription of audio notes, with summaries and key points", "Voice input and text-to-speech with several accents", "Exam Predictor: counts which topics come up most in past papers", "Key points, diagrams and PDF export"])}
+<h2>Release</h2><p>YouLearn is being prepared for Google Play. The source code is private.</p>
+<p>{a("https://youtu.be/ba7FUcpySbg", "Watch the video")} · {a("/offline-ai/", "Guide to offline AI on Android")}</p>""",
+     {"@type": "SoftwareApplication", "name": "YouLearn", "description": "Offline AI study app with on-device LLMs", "operatingSystem": "Android 8.0+", "applicationCategory": "EducationalApplication", "author": [{"@id": S + "#tabish"}, {"@type": "Person", "name": "Sumit Dubey"}]}, "youlearn")
 page("projects/nova/", "Nova: offline AI assistant for Android, 9+ local models",
      "Nova is an offline AI assistant for Android with 9+ on-device models, voice, OCR and transcription. Tabish Ansari is a contributor.",
      f"""<h1>Nova: an offline AI assistant for Android</h1><p>Nova runs chat and voice entirely on the phone. I am a contributor; the repository belongs to {a("https://github.com/Sumit0ubey/Nova", "Sumit0ubey")}. {a("/about/", "About Tabish Ansari")}.</p>

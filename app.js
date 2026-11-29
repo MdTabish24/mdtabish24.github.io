@@ -20,10 +20,10 @@ const SKILLS=[['java','Java',92,'Java 17, Spring Boot 3.2, Apache POI, iText, Ma
 const TOP=[
  {tag:'Java',icon:'java',name:'Course Checkout & Receipts',text:'One-page checkout that stores registrations, mirrors them to Excel and emails a UPI QR with a PDF receipt.',stack:'Java 17 · Spring Boot · PostgreSQL · Docker',v:'checkout',repo:G+'COURSE-WEBSITE-WITH-AUTOPAY-SYSTEM'},
  {tag:'Python',icon:'python',name:'AI WhatsApp Automation',text:'Answers leads in Hinglish over the WhatsApp Cloud API, remembers context and syncs every lead to Sheets.',stack:'Flask · OpenAI · Meta Cloud API · Webhooks',v:'whatsapp',full:D('1ZQ-Iy7yekYV09rWCxYheWMAuwQzAuspA'),live:'https://wa.me/918446044107'},
- {tag:'Kotlin',icon:'kotlin',name:'YouLearn, Offline AI Study App',text:'Six AI models running on the phone: chat, document Q&A, OCR, voice and transcription with no internet.',stack:'Android · On-device LLMs · OCR · STT/TTS',v:'youlearn',repo:G+'kotlin-starter-example',full:'https://youtu.be/ba7FUcpySbg',live:G+'kotlin-starter-example/releases/download/v1.0.0/app-release.apk',liveLabel:'APK'},
+ {tag:'Kotlin',icon:'kotlin',name:'YouLearn, Offline AI Study App',text:'Six AI models running on the phone: chat, document Q&A, OCR, voice and transcription with no internet.',stack:'Android · On-device LLMs · OCR · STT/TTS',v:'youlearn',full:'https://youtu.be/ba7FUcpySbg',live:'/projects/youlearn/',liveLabel:'about'},
  {tag:'PERN',icon:'react',name:'Chat Orbitor, Unified Inbox',text:'Seven messaging platforms in one real-time inbox, with encrypted tokens and a job queue behind it.',stack:'React · Node · TypeScript · PostgreSQL · Redis',v:'chatorbit',repo:G+'Chat-Integrator',live:'https://chatorbitor.onrender.com/'}];
 const ALL=[
-['youlearn','YouLearn','Offline AI study companion for Android','https://youtu.be/ba7FUcpySbg',G+'kotlin-starter-example',G+'kotlin-starter-example/releases/download/v1.0.0/app-release.apk'],
+['youlearn','YouLearn','Offline AI study companion for Android','https://youtu.be/ba7FUcpySbg',null,'/projects/youlearn/'],
 ['whatsapp','AI WhatsApp Automation','Hinglish lead handling on the Meta Cloud API',D('1ZQ-Iy7yekYV09rWCxYheWMAuwQzAuspA'),null,'https://wa.me/918446044107'],
 ['interviewer','InterviewFlow AI','Voice mock interviews with feedback and replay','https://youtu.be/CILUwN-Xw7I',G+'Eduquest'],
 ['nova','Nova','Offline Android assistant, 9+ local models',D('1tJ9h_SwYXXIZ84aBPlSFG28JHfMh9PQJ'),'https://github.com/Sumit0ubey/Nova','https://github.com/Sumit0ubey/Nova/releases/download/v1.0.0/Nova.apk'],
